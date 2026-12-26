@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Iderjavkhlan monogram">
+  <rect width="64" height="64" rx="8" fill="#8e1a30"/>
+  <g fill="none" stroke="#fff" stroke-width="6">
+    <path d="M18 17v30"/>
+    <path d="M31 20h5c8 0 13 4.5 13 12s-5 12-13 12h-5Z"/>
+  </g>
+</svg>

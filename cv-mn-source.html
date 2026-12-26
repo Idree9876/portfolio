@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Mongolian CV source. After editing: Chrome > Print > Save as PDF (no headers or footers) > cv-mn.pdf
+     The English version is cv-source.html > cv.pdf -->
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Идэржавхлан, CV</title>
+<style>
+  @font-face { font-family: "CV"; font-weight: 400 900; src: url("assets/fonts/golos-text-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: "CV"; font-weight: 400 900; src: url("assets/fonts/golos-text-cyrillic.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1; }
+  @font-face { font-family: "CV"; font-weight: 400 900; src: url("assets/fonts/golos-text-cyrillic-ext.woff2") format("woff2"); unicode-range: U+0460-048F, U+0492-04AF, U+04B2-052F; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #14181b; --muted: #566068; --line: #d6dbde; --accent: #0b56a3; }
+  body { font: 400 9pt/1.5 "CV", sans-serif; color: var(--ink); }
+  a { color: var(--accent); text-decoration: none; }
+  .page { width: 210mm; height: 297mm; padding: 15mm 18mm 12mm; overflow: hidden; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 6mm; border-bottom: 1px solid var(--ink); }
+  h1 { font-size: 27pt; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+  .role { margin-top: 1.5mm; font-size: 11pt; color: var(--muted); }
+  .contact { text-align: right; font-size: 8.8pt; line-height: 1.65; }
+  .grid { display: grid; grid-template-columns: 1fr 54mm; gap: 11mm; margin-top: 7mm; }
+  h2 { margin-bottom: 2mm; font-size: 12pt; font-weight: 600; line-height: 1.3; }
+  main section + section { margin-top: 6.5mm; }
+  aside section + section { margin-top: 6.5mm; }
+  .project { padding-top: 3mm; border-top: 1px solid var(--line); }
+  .project + .project { margin-top: 3.5mm; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  h3 { font-size: 10.4pt; font-weight: 600; line-height: 1.35; }
+  .stack { font-size: 8.4pt; color: var(--muted); white-space: nowrap; }
+  .link { font-size: 8.6pt; }
+  ul { padding-left: 4mm; }
+  li { margin-top: 0.8mm; }
+  li::marker { color: var(--muted); }
+  aside h2 { padding-bottom: 1.5mm; border-bottom: 1px solid var(--line); }
+  aside p { font-size: 8.7pt; }
+  aside p + p { margin-top: 2.5mm; }
+  strong { font-weight: 600; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Идэржавхлан</h1>
+      <p class="role">Веб, апп хөгжүүлэгч</p>
+    </div>
+    <div class="contact">
+      Улаанбаатар, Монгол<br>
+      <a href="mailto:iderjavkhlantserendolgor@gmail.com">iderjavkhlantserendolgor@gmail.com</a><br>
+      <a href="https://portfolio-jmss2.vercel.app/mn.html">portfolio-jmss2.vercel.app/mn.html</a><br>
+      <a href="https://github.com/Idree9876">github.com/Idree9876</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <main>
+      <section>
+        <h2>Товч танилцуулга</h2>
+        <p>Erxes Academy-д програм хангамжийн хөгжүүлэлт сурч байгаа бөгөөд JavaScript төслүүдийг интерфейсээс нь сервер хүртэл бүтээдэг. Ойлгомжтой, хурдан ачаалдаг, хүн бүр ашиглаж чадах хуудас хийхийг чухалчилдаг. Дадлага, junior ажил, freelance төсөлд нээлттэй.</p>
+      </section>
+
+      <section>
+        <h2>Төслүүд</h2>
+
+        <div class="project">
+          <div class="head"><h3>Morrow Store</h3><span class="stack">Node.js, Express, Stripe, Vercel</span></div>
+          <p class="link"><a href="https://morrow-store-orpin.vercel.app">morrow-store-orpin.vercel.app</a><br><a href="https://github.com/Idree9876/morrow-store">github.com/Idree9876/morrow-store</a></p>
+          <ul>
+            <li>Туршилтын онлайн дэлгүүр: бараа, үлдэгдэл, промо код, захиалга, мэдээллийн бүртгэлийн Express API, цэвэр JavaScript фронтэнд.</li>
+            <li>Stripe Embedded Checkout-ийг туршилтын горимоор холбосон. Үнэ, үлдэгдлийг сервер шалгаж, гарын үсгийг нь баталгаажуулсан webhook захиалгыг боловсруулдаг.</li>
+            <li>Төрөл бүхий 8 бараа, хайлт, эрэмбэлэлт, шүүлтүүр, хадгалсан бараа, сагс.</li>
+            <li>360px хүртэлх дэлгэцэд зохицдог, keyboard-оор удирдах боломжтой. Vercel дээр security header-тэй байршуулсан.</li>
+          </ul>
+        </div>
+
+        <div class="project">
+          <div class="head"><h3>Terminal Chatroom</h3><span class="stack">Node.js, TCP sockets, node:test</span></div>
+          <p class="link"><a href="https://github.com/Idree9876/terminal-chatroom">github.com/Idree9876/terminal-chatroom</a></p>
+          <ul>
+            <li>Терминал дээр ажилладаг, дотоод сүлжээгээр холбогддог бодит цагийн чат. Нэмэлт сан ашиглаагүй.</li>
+            <li>Командууд, давхцахгүй хоч нэр, мессежийн түүх, оролт цэвэрлэх, илгээх хурдыг хязгаарлах. Автомат тестээр шалгасан.</li>
+          </ul>
+        </div>
+
+        <div class="project">
+          <div class="head"><h3>Хувийн портфолио</h3><span class="stack">HTML, CSS, JavaScript</span></div>
+          <p class="link"><a href="https://portfolio-jmss2.vercel.app">portfolio-jmss2.vercel.app</a></p>
+          <ul>
+            <li>Англи, монгол хэлтэй, цайвар, бараан загвартай сайт. Framework ашиглаагүй.</li>
+          </ul>
+        </div>
+
+        <div class="project">
+          <div class="head"><h3>JavaScript Practice Lab</h3><span class="stack">JavaScript, Node.js</span></div>
+          <p class="link"><a href="https://github.com/Idree9876/js-practice-lab">github.com/Idree9876/js-practice-lab</a></p>
+          <ul>
+            <li>Суурь мэдлэгийн жижиг програмууд: давталт, BigInt факториал, палиндром, анхны Express сервер.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section>
+        <h2>Ур чадвар</h2>
+        <p>HTML, CSS, JavaScript (ES6+), Node.js, responsive дизайн, Flexbox, Grid, DOM API, accessibility</p>
+      </section>
+      <section>
+        <h2>Одоо сурч байгаа</h2>
+        <p><strong>Фронтэнд, мобайл</strong><br>React, React Native, TypeScript</p>
+        <p><strong>Бэкэнд, хэрэгслүүд</strong><br>Express, REST API, Stripe, SQL-ийн суурь мэдлэг, өгөгдлийн сан, Git, Vercel, тест бичих, системийн дизайн</p>
+      </section>
+      <section>
+        <h2>Боловсрол</h2>
+        <p><strong>Erxes Academy</strong><br>Програм хангамжийн хөгжүүлэлт, Улаанбаатар<br><span class="muted">Одоо суралцаж байгаа</span></p>
+        <p><strong>6-р сургууль, Сайншанд</strong><br>Ерөнхий боловсрол, Дорноговь<br><span class="muted">Төгссөн, голч дүн 90 / 100</span></p>
+      </section>
+      <section>
+        <h2>Ажлын туршлага</h2>
+        <p><strong>CU</strong><br>Дэлгүүрийн ажилтан<br><span class="muted">6 сар</span></p>
+        <p><strong>GS25</strong><br>Дэлгүүрийн ажилтан<br><span class="muted">4 сар</span></p>
+      </section>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

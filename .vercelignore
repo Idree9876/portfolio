@@ -1,0 +1,11 @@
+# Local-only files — the Vercel deployment is pure static output.
+server.js
+package.json
+README.md
+.env*
+.vercel
+.gitignore
+cv-source.html
+cv-mn-source.html
+assets/portrait*.jpg
+assets/portrait-cutout.webp
