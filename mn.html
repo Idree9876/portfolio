@@ -53,13 +53,14 @@
             <img src="assets/portrait-studio.webp" alt="Идэржавхланы зураг" width="908" height="1210" fetchpriority="high">
             <svg class="arcs" viewBox="0 0 908 1210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <defs>
-                <radialGradient id="glow" cx="0.95" cy="0.42" r="0.62"><stop offset="0" stop-color="#b3243f" stop-opacity="0.45"/><stop offset="1" stop-color="#b3243f" stop-opacity="0"/></radialGradient>
-                <linearGradient id="arcOuter" x1="0" y1="560" x2="0" y2="960" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbe3e7"/><stop offset="1" stop-color="#fbe3e7" stop-opacity="0.15"/></linearGradient>
-                <linearGradient id="arcInner" x1="0" y1="680" x2="0" y2="960" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e2526d"/><stop offset="1" stop-color="#e2526d" stop-opacity="0.2"/></linearGradient>
+                <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a51f3a" stop-opacity="0.85"/><stop offset="1" stop-color="#4a0d1b" stop-opacity="0.25"/></linearGradient>
+                <linearGradient id="rim" x1="0" y1="150" x2="0" y2="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbe3e7" stop-opacity="0.6"/><stop offset="0.55" stop-color="#e2526d" stop-opacity="0.5"/><stop offset="1" stop-color="#e2526d" stop-opacity="0"/></linearGradient>
+                <linearGradient id="trail" x1="123" y1="721" x2="454" y2="148" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e2526d" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+                <radialGradient id="spark"><stop offset="0" stop-color="#fff"/><stop offset="0.25" stop-color="#ffc4cf" stop-opacity="0.75"/><stop offset="1" stop-color="#e2526d" stop-opacity="0"/></radialGradient>
               </defs>
-              <path fill="url(#glow)" d="M0 0h908v1210H0z"/>
-              <path class="arc" pathLength="1" stroke="url(#arcOuter)" d="M-126 1170a580 580 0 0 1 1160 0"/>
-              <path class="arc" pathLength="1" stroke="url(#arcInner)" d="M-6 1170a460 460 0 0 1 920 0"/>
+              <circle class="disc" cx="454" cy="530" r="352" fill="url(#disc)"/>
+              <path class="arc" pathLength="1" stroke="url(#rim)" d="M454 912a382 382 0 0 1 0-764a382 382 0 0 1 0 764"/>
+              <g class="orbit"><path stroke="url(#trail)" d="M123 721a382 382 0 0 1 331-573"/><circle cx="454" cy="148" r="26" fill="url(#spark)"/></g>
             </svg>
             <img src="assets/portrait-person.webp" alt="" width="908" height="1210">
           </div>

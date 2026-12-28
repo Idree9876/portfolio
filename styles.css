@@ -282,8 +282,9 @@ html[lang="mn"] .hero h1 span { font-size: 0.68em; line-height: 1.35; letter-spa
 .photo img,
 .arcs { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* The arcs sit between the photo and a cut-out of the person, so they pass behind */
-.arc { fill: none; stroke-width: 5; }
+/* The disc and ring sit between the photo and a cut-out of the person, so they pass behind */
+.arc { fill: none; stroke-width: 4; }
+.orbit { display: none; fill: none; stroke-width: 6; transform-origin: 454px 530px; }
 
 .tag {
   position: absolute;
@@ -470,7 +471,8 @@ footer {
   .js .hero-grid > div:first-child > h1 ~ .socials { animation-delay: 0.4s; }
   .js .frame { animation: open 1.1s 0.12s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
   .js .arc { stroke-dasharray: 1; animation: draw 1.6s 0.5s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
-  .js .arc + .arc { animation-delay: 0.75s; }
+  .js .disc { transform-origin: 50% 44%; animation: open 1.2s 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards, breathe 4s 1.6s ease-in-out infinite alternate; }
+  .js .orbit { display: inline; animation: appear 1s 1.8s backwards, orbit 9s linear infinite; }
   .js .tag { animation: enter 0.8s 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
   .js .tag-b { animation-delay: 0.8s; }
 
@@ -482,6 +484,9 @@ footer {
 
 @keyframes enter { from { opacity: 0; translate: 0 2rem; } }
 @keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes orbit { to { rotate: 360deg; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes breathe { to { scale: 1.035; } }
 @keyframes open { from { opacity: 0; scale: 0.92; } }
 
 /* While scrolling: script.js adds .reveal / .rise, then .is-in */

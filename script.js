@@ -68,9 +68,9 @@
         el.classList.add('is-in');
         window.setTimeout(() => el.classList.remove('reveal', 'rise', 'is-in'), 2600);
       });
-    }, { rootMargin: '0px 0px -12% 0px' });
+    }, { rootMargin: '0px 0px -4% 0px' });
 
-    const groups = ['.strip li', '.learn', '.about .lead', '#skills li', '.project', '.split .lead', '.three li', '.closing'];
+    const groups = ['.strip', '.learn', '.about .lead', '#skills li', '.project', '.split .lead', '.three li', '.closing'];
     document.querySelectorAll(groups.join(',')).forEach((el) => {
       const box = el.getBoundingClientRect();
       if (box.top < window.innerHeight) return;
