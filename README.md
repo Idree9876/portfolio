@@ -22,7 +22,8 @@ npm run dev      # restarts the server when server.js changes
 | `index.html` | English page: intro, about, work, contact |
 | `mn.html` | The same page in Mongolian. Change both when you edit content |
 | `styles.css` | Colours and type (at the top), layout, small screens |
-| `script.js` | Language button, local time, terminal playback, menu highlight, copy-email button, footer year |
+| `script.js` | Language button, local time, terminal playback, scroll animation, menu highlight, copy-email button, footer year |
+| `jarvis-demo.js` | Live Jarvis animation on its project card. Draws only while it is on screen |
 | `social.js` | Extra profile links. Kept out of Git, so the page simply leaves them out if it is missing |
 | `assets/` | Project recordings with still versions for reduced motion, monogram, fonts |
 | `demos/calculator.html` | Playable Pocket Calculator demo |
@@ -34,7 +35,7 @@ npm run dev      # restarts the server when server.js changes
 
 ## Notes
 
-- The portrait is kept out of Git; the site needs `assets/portrait-studio.webp`.
+- The portrait is kept out of Git; the site needs `assets/portrait-studio.webp` and `assets/portrait-person.webp` (the same photo with the background removed).
 - The page is readable and usable without JavaScript.
 - Fonts are self-hosted, and there is no tracking.
 

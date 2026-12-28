@@ -48,12 +48,25 @@
           <ul class="socials"><li><a href="https://github.com/Idree9876" aria-label="GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.500M15 21v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.6-.6 1.200-.5 2V21"/></svg></a></li></ul>
         </div>
         <div class="frame">
-          <div class="photo"><img src="assets/portrait-studio.webp" alt="Portrait of Iderjavkhlan" width="908" height="1210" fetchpriority="high"></div>
+          <div class="photo">
+            <img src="assets/portrait-studio.webp" alt="Portrait of Iderjavkhlan" width="908" height="1210" fetchpriority="high">
+            <svg class="arcs" viewBox="0 0 908 1210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="glow" cx="0.95" cy="0.42" r="0.62"><stop offset="0" stop-color="#b3243f" stop-opacity="0.45"/><stop offset="1" stop-color="#b3243f" stop-opacity="0"/></radialGradient>
+                <linearGradient id="arcOuter" x1="0" y1="560" x2="0" y2="960" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbe3e7"/><stop offset="1" stop-color="#fbe3e7" stop-opacity="0.15"/></linearGradient>
+                <linearGradient id="arcInner" x1="0" y1="680" x2="0" y2="960" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e2526d"/><stop offset="1" stop-color="#e2526d" stop-opacity="0.2"/></linearGradient>
+              </defs>
+              <path fill="url(#glow)" d="M0 0h908v1210H0z"/>
+              <path class="arc" pathLength="1" stroke="url(#arcOuter)" d="M-126 1170a580 580 0 0 1 1160 0"/>
+              <path class="arc" pathLength="1" stroke="url(#arcInner)" d="M-6 1170a460 460 0 0 1 920 0"/>
+            </svg>
+            <img src="assets/portrait-person.webp" alt="" width="908" height="1210">
+          </div>
           <p class="tag tag-a">Interface → Server</p>
           <p class="tag tag-b">Ulaanbaatar <span id="localTime" data-label="local time"></span></p>
         </div>
       </div>
-      <ul class="card strip"><li><strong>Erxes Academy</strong><span>Where I study</span></li><li><strong>4 projects</strong><span>Built so far</span></li><li><strong>JavaScript</strong><span>Main language</span></li><li><strong>Internship</strong><span>What I’m looking for</span></li></ul>
+      <ul class="card strip"><li><strong>Erxes Academy</strong><span>Where I study</span></li><li><strong>5 projects</strong><span>Built so far</span></li><li><strong>JavaScript</strong><span>Main language</span></li><li><strong>Internship</strong><span>What I’m looking for</span></li></ul>
     </section>
 
     <section class="about" id="about" aria-labelledby="aboutTitle">
@@ -78,6 +91,20 @@
     <section id="work" aria-labelledby="workTitle">
       <h2 id="workTitle">Things I’ve built</h2>
       <div class="projects">
+        <article class="card project featured" id="jarvis">
+          <div class="project-visual jarvis-demo" id="jarvisDemo" role="img" aria-label="Animated demo of Jarvis: it listens to a request in Mongolian, thinks, then answers out loud">
+            <img src="assets/images/jarvis.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+            <canvas></canvas>
+            <div class="jarvis-text"><span class="jarvis-status">Ready</span><span class="jarvis-line" lang="mn"></span><span class="jarvis-note"></span></div>
+          </div>
+          <div class="project-copy">
+            <h3>Jarvis</h3>
+            <ul class="tags"><li>Node.js</li><li>JavaScript</li><li>Claude</li><li>ElevenLabs</li></ul>
+            <p>An AI assistant that <strong>speaks Mongolian</strong>. You talk to it, it understands, and it answers out loud in Mongolian. It opens apps and sites, searches the web, finds files, plays music and sets timers.</p>
+            <p>Simple commands are matched by rules I can test. Harder sentences go to Claude, which can only suggest actions from a fixed list. Jarvis asks before it closes an app and keeps a log of what it did.</p>
+            <p>In development. The code isn’t public yet.</p>
+          </div>
+        </article>
         <article class="card project" id="morrow">
           <a class="project-visual" href="https://morrow-store-orpin.vercel.app">
             <picture>
@@ -183,6 +210,7 @@ true
   <footer><p>© <span id="year">2026</span> Iderjavkhlan (jmss)</p><a class="text-link" href="https://github.com/Idree9876/portfolio">Source of this site</a></footer>
 
   <script src="script.js" defer></script>
+  <script src="jarvis-demo.js" type="module"></script>
   <script src="social.js" defer></script>
 </body>
 </html>

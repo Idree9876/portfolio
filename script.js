@@ -1,4 +1,4 @@
-/* Portfolio behaviour: language button, local time, terminals, menu highlight, copy email, footer year.
+/* Portfolio behaviour: language button, local time, terminals, scroll animation, menu highlight, copy email, footer year.
    The page is complete without this file. */
 (function () {
   'use strict';
@@ -54,6 +54,68 @@
       code.innerHTML = code.innerHTML.split('\n').map((line) => '<span class="line">' + line + '</span>').join('\n');
       player.observe(code.parentElement);
     });
+  }
+
+  /* Scroll animation: parts below the first screen appear once as they are reached.
+     Only elements that start out of view are hidden, so nothing flickers on load. */
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const el = entry.target;
+        // Also show anything already scrolled past, for example after a menu jump.
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+        revealer.unobserve(el);
+        el.classList.add('is-in');
+        window.setTimeout(() => el.classList.remove('reveal', 'rise', 'is-in'), 2600);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+
+    const groups = ['.strip li', '.learn', '.about .lead', '#skills li', '.project', '.split .lead', '.three li', '.closing'];
+    document.querySelectorAll(groups.join(',')).forEach((el) => {
+      const box = el.getBoundingClientRect();
+      if (box.top < window.innerHeight) return;
+      // Neighbours on the same row follow one another.
+      const row = Array.from(el.parentElement.children).filter((other) => Math.abs(other.getBoundingClientRect().top - box.top) < 4);
+      el.style.setProperty('--delay', row.indexOf(el) * 150 + 'ms');
+      el.classList.add('reveal');
+      revealer.observe(el);
+    });
+
+    /* Headings rise word by word */
+    document.querySelectorAll('main h2').forEach((heading) => {
+      if (heading.getBoundingClientRect().top < window.innerHeight) return;
+      const words = heading.textContent.trim().split(/\s+/);
+      heading.replaceChildren(...words.flatMap((word, i) => {
+        const mask = document.createElement('span');
+        const inner = document.createElement('span');
+        mask.className = 'word';
+        inner.textContent = word;
+        inner.style.setProperty('--delay', i * 80 + 'ms');
+        mask.append(inner);
+        return i ? [' ', mask] : [mask];
+      }));
+      heading.classList.add('rise');
+      revealer.observe(heading);
+    });
+
+    /* Progress line at the top, and a slight drift on the portrait */
+    const line = document.createElement('div');
+    line.className = 'progress';
+    line.setAttribute('aria-hidden', 'true');
+    document.body.append(line);
+    const frame = document.querySelector('.frame');
+    const wide = window.matchMedia('(min-width: 941px)');
+    let waiting = false;
+    const follow = () => {
+      waiting = false;
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      line.style.scale = (room > 0 ? Math.min(1, window.scrollY / room) : 0) + ' 1';
+      frame.style.translate = wide.matches ? '0 ' + Math.min(30, window.scrollY * 0.06).toFixed(1) + 'px' : '';
+    };
+    const queue = () => { if (!waiting) { waiting = true; window.requestAnimationFrame(follow); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    follow();
   }
 
   /* Highlight the current section in the menu */

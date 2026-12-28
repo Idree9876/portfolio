@@ -279,7 +279,11 @@ html[lang="mn"] .hero h1 span { font-size: 0.68em; line-height: 1.35; letter-spa
   border-radius: 31px;
 }
 
-.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo img,
+.arcs { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* The arcs sit between the photo and a cut-out of the person, so they pass behind */
+.arc { fill: none; stroke-width: 5; }
 
 .tag {
   position: absolute;
@@ -368,6 +372,24 @@ html[lang="mn"] .hero h1 span { font-size: 0.68em; line-height: 1.35; letter-spa
 
 .project-visual img { aspect-ratio: 16 / 10; object-fit: cover; }
 
+.featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.featured .project-visual { border-bottom: 0; border-right: 1px solid var(--line); }
+.featured .project-copy { justify-content: center; padding: 1.75rem; }
+
+.featured .project-copy strong { color: var(--ink); font-weight: 600; }
+
+.jarvis-demo { position: relative; background: radial-gradient(circle at 50% 42%, #1c080d, var(--bg-deep) 70%); }
+.jarvis-demo canvas,
+.jarvis-text { display: none; }
+.jarvis-demo.is-live { aspect-ratio: auto; min-height: 27rem; }
+.jarvis-demo.is-live img { display: none; }
+.jarvis-demo.is-live canvas { position: absolute; inset: 1rem 0 auto; display: block; width: 100%; height: calc(100% - 7.75rem); }
+.jarvis-demo.is-live .jarvis-text { position: absolute; inset: auto 1rem 0; display: flex; flex-direction: column; align-items: center; height: 6.25rem; text-align: center; }
+.jarvis-status { color: var(--accent); font-size: 0.875rem; }
+.jarvis-line { font: 500 1.125rem/1.35 "Golos Text", system-ui, sans-serif; text-wrap: balance; }
+.jarvis-demo[data-mode="listening"] .jarvis-line { color: var(--muted); }
+.jarvis-note { margin-top: 0.15rem; color: var(--muted); font-size: 0.875rem; }
+
 .session pre {
   flex: 1;
   overflow: auto;
@@ -433,10 +455,91 @@ footer {
   color: var(--muted);
 }
 
+/* ---------- Animation ---------- */
+.project,
+.cards .card { transition: border-color 0.3s; }
+.project:hover,
+.cards .card:hover { border-color: #7a2c3c; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* First screen, once when the page opens */
+  .js .hero-grid > div:first-child > * { animation: enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .js .hero-grid > div:first-child > h1 { animation-delay: 0.08s; }
+  .js .hero-grid > div:first-child > h1 ~ * { animation-delay: 0.2s; }
+  .js .hero-grid > div:first-child > h1 ~ .actions { animation-delay: 0.3s; }
+  .js .hero-grid > div:first-child > h1 ~ .socials { animation-delay: 0.4s; }
+  .js .frame { animation: open 1.1s 0.12s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .js .arc { stroke-dasharray: 1; animation: draw 1.6s 0.5s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+  .js .arc + .arc { animation-delay: 0.75s; }
+  .js .tag { animation: enter 0.8s 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .js .tag-b { animation-delay: 0.8s; }
+
+  .project,
+  .cards .card { transition: border-color 0.3s, translate 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .project:hover,
+  .cards .card:hover { translate: 0 -5px; }
+}
+
+@keyframes enter { from { opacity: 0; translate: 0 2rem; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes open { from { opacity: 0; scale: 0.92; } }
+
+/* While scrolling: script.js adds .reveal / .rise, then .is-in */
+.reveal { opacity: 0; translate: 0 4.5rem; scale: 0.94; filter: blur(3px); }
+.reveal .project-visual img { scale: 1.22; }
+.learn.reveal li { opacity: 0; translate: -2.5rem 0; }
+
+.reveal.is-in,
+.reveal.is-in .project-visual img,
+.learn.reveal.is-in li {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  filter: none;
+  transition: opacity 0.8s ease-out, filter 0.8s ease-out, translate 1.1s cubic-bezier(0.16, 1, 0.3, 1), scale 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal.is-in .project-visual img { transition-duration: 1.7s; }
+.learn.reveal.is-in li { transition-duration: 0.7s; transition-delay: calc(250ms + var(--i, 0) * 90ms); }
+.learn li:nth-child(2) { --i: 1; }
+.learn li:nth-child(3) { --i: 2; }
+.learn li:nth-child(4) { --i: 3; }
+.learn li:nth-child(5) { --i: 4; }
+.learn li:nth-child(6) { --i: 5; }
+.learn li:nth-child(7) { --i: 6; }
+.learn li:nth-child(8) { --i: 7; }
+
+.word { display: inline-block; overflow: hidden; margin-block: -0.12em -0.2em; padding-block: 0.12em 0.2em; vertical-align: bottom; }
+.word > span { display: inline-block; }
+.rise .word > span { translate: 0 125%; }
+.rise.is-in .word > span { translate: 0 0; transition: translate 1s var(--delay, 0ms) cubic-bezier(0.16, 1, 0.3, 1); }
+
+.progress {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--fill), #d4566d);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+@media print {
+  .reveal, .learn.reveal li, .rise .word > span { opacity: 1; translate: none; scale: 1; filter: none; }
+  .progress { display: none; }
+}
+
 /* ---------- Small screens ---------- */
 @media (max-width: 940px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) 15rem; gap: 2.5rem; padding-right: 0; }
   .project-visual.session { aspect-ratio: auto; }
+  .featured { display: flex; }
+  .jarvis-demo.is-live { min-height: 26rem; }
+  .jarvis-demo.is-live canvas { height: calc(100% - 9rem); }
+  .jarvis-demo.is-live .jarvis-text { height: 7.5rem; }
+  .featured .project-visual { border-right: 0; border-bottom: 1px solid var(--line); }
   .tag-a { bottom: 10%; left: -1.5rem; }
   .tag-b { right: -0.5rem; }
   .tag { padding: 0.45rem 0.75rem; font-size: 0.875rem; }
