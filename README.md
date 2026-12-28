@@ -3,7 +3,7 @@
 My personal site: who I am, what I've built and how to reach me. Plain HTML, CSS and JavaScript,
 with no framework, build step or dependencies.
 
-**Live:** <https://portfolio-jmss2.vercel.app>
+**Live:** <https://iderjavkhlan.vercel.app>
 
 ## Run it locally
 
@@ -29,6 +29,7 @@ npm run dev      # restarts the server when server.js changes
 | `cv-source.html`, `cv.pdf` | English CV: source and PDF |
 | `cv-mn-source.html`, `cv-mn.pdf` | Mongolian CV: source and PDF |
 | `server.js` | Local preview server, not deployed |
+| `robots.txt`, `sitemap.xml` | Help search engines find both pages |
 | `vercel.json` | Security headers and cache rules |
 
 ## Notes
