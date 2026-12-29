@@ -59,6 +59,8 @@ function resolveRequestPath(url) {
     return null;
   }
   if (pathname === '/') pathname = '/index.html';
+  // Same clean addresses as vercel.json
+  if (pathname === '/mn' || pathname === '/demos/calculator') pathname += '.html';
   const filePath = path.resolve(ROOT, '.' + pathname);
   if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) return null;
   return filePath;
