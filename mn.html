@@ -25,7 +25,15 @@
   <link rel="preload" href="assets/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://iderjavkhlan.vercel.app/mn", "inLanguage": "mn", "mainEntity": {"@type": "Person", "@id": "https://iderjavkhlan.vercel.app/#person", "name": "Идэржавхлан", "alternateName": ["Iderjavkhlan", "Iderjavhlan", "jmss", "Idree9876"], "jobTitle": "Веб, апп хөгжүүлэгч", "url": "https://iderjavkhlan.vercel.app/", "address": {"@type": "PostalAddress", "addressLocality": "Ulaanbaatar", "addressCountry": "MN"}, "sameAs": ["https://github.com/Idree9876"]}}</script>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#fbf6f6';
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Үндсэн хэсэг рүү очих</a>
@@ -34,6 +42,7 @@
     <a class="brand" href="#home" aria-label="Идэржавхлан"><svg class="mark" viewBox="7 14 50 36" aria-hidden="true"><path class="code" d="M23 20 11 32l12 12M41 20l12 12-12 12"/><path d="M32 18.500v27"/></svg></a>
     <nav class="site-nav" aria-label="Үндсэн цэс"><ul><li><a href="#home">Нүүр</a></li><li><a href="#about">Миний тухай</a></li><li><a href="#work">Төслүүд</a></li><li><a href="#contact">Холбоо барих</a></li></ul></nav>
     <a class="lang-link" id="langLink" href="/" lang="en" hreflang="en" aria-label="View in English"><span class="is-current">MN</span><span>ENG</span></a>
+    <button class="theme" id="themeButton" type="button" aria-label="Цайвар загвар" aria-pressed="false"><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg></button>
     <a class="btn btn-white" href="#contact">Холбогдох</a>
   </header>
 

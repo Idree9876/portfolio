@@ -31,6 +31,28 @@
     }
   } catch (e) {}
 
+  /* Light / dark button. Dark is the default; the choice is remembered on this device. */
+  const root = document.documentElement;
+  const themeButton = document.getElementById('themeButton');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const isLight = () => root.dataset.theme === 'light';
+  themeButton.setAttribute('aria-pressed', String(isLight()));
+
+  themeButton.addEventListener('click', () => {
+    const next = isLight() ? 'dark' : 'light';
+    const apply = () => {
+      root.dataset.theme = next;
+      themeColor.content = next === 'light' ? '#fbf6f6' : '#0d0507';
+      themeButton.setAttribute('aria-pressed', String(next === 'light'));
+    };
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    const box = themeButton.getBoundingClientRect();
+    root.style.setProperty('--x', box.left + box.width / 2 + 'px');
+    root.style.setProperty('--y', box.top + box.height / 2 + 'px');
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
+    else apply();
+  });
+
   /* Local time in Ulaanbaatar */
   const timeEl = document.getElementById('localTime');
   const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ulaanbaatar', hour: '2-digit', minute: '2-digit' });

@@ -25,7 +25,15 @@
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Iderjavkhlan's Portfolio", "alternateName": ["Iderjavkhlan", "Идэржавхлан", "jmss", "iderjavkhlan.vercel.app"], "url": "https://iderjavkhlan.vercel.app/"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://iderjavkhlan.vercel.app/", "inLanguage": "en", "mainEntity": {"@type": "Person", "@id": "https://iderjavkhlan.vercel.app/#person", "name": "Iderjavkhlan", "alternateName": ["Идэржавхлан", "Iderjavhlan", "jmss", "Idree9876"], "jobTitle": "Web and app developer", "url": "https://iderjavkhlan.vercel.app/", "address": {"@type": "PostalAddress", "addressLocality": "Ulaanbaatar", "addressCountry": "MN"}, "sameAs": ["https://github.com/Idree9876"]}}</script>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#fbf6f6';
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,6 +42,7 @@
     <a class="brand" href="#home" aria-label="Iderjavkhlan"><svg class="mark" viewBox="7 14 50 36" aria-hidden="true"><path class="code" d="M23 20 11 32l12 12M41 20l12 12-12 12"/><path d="M32 18.500v27"/></svg></a>
     <nav class="site-nav" aria-label="Primary"><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#work">Projects</a></li><li><a href="#contact">Contact</a></li></ul></nav>
     <a class="lang-link" id="langLink" href="/mn" lang="mn" hreflang="mn" aria-label="Монгол хэлээр үзэх"><span>MN</span><span class="is-current">ENG</span></a>
+    <button class="theme" id="themeButton" type="button" aria-label="Light theme" aria-pressed="false"><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg></button>
     <a class="btn btn-white" href="#contact">Let’s talk</a>
   </header>
 
