@@ -172,7 +172,9 @@ main > section + section { padding-top: 7.5rem; }
 }
 
 .brand { display: grid; margin-right: 1.25rem; }
-.brand .mark { width: 2rem; stroke-width: 5; }
+.brand .mark { width: 2.6rem; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.brand .code { stroke: #e2526d; }
+.brand:hover .code { stroke: var(--accent); }
 .site-nav ul { display: flex; }
 
 .site-nav a {
